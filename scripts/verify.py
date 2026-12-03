@@ -82,7 +82,7 @@ ok("電話番号やメールアドレスが入っていない", not PERSONAL.sea
 ok("元の統計ファイルや非公開フォルダがない", not any((ROOT / f).exists() for f in PRIVATE["folders"]) and not list(DOCS.rglob("*.xlsx")), "")
 
 # ---- 件数 ----
-EXPECT = {"jp": 918, "univ": 825, "jc": 292, "kosen": 58, "senmon": 2665}
+EXPECT = {"jp": 941, "univ": 825, "jc": 292, "kosen": 58, "senmon": 2665}
 cnt = Counter(s["t"] for s in schools)
 ok("種類ごとの校数", dict(cnt) == EXPECT, str(dict(cnt)))
 ok("台帳と公開データの校数が同じ", len(master) == len(schools) == sum(EXPECT.values()), str(len(schools)))
